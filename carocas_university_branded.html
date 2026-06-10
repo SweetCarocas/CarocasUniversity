@@ -1,0 +1,360 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+:root {
+  --orange: #EF6E40;
+  --orange-light: #F7C4AE;
+  --orange-pale: #FDF0EB;
+  --lavender: #BA9AC6;
+  --lavender-light: #E4D8EA;
+  --lavender-pale: #F5F0F8;
+  --cream: #F7F0EB;
+  --dark: #3D2314;
+  --mid: #6C503A;
+  --text: #2c1a0e;
+  --text-muted: #8a6a56;
+}
+
+.sc-header {
+  background: #fff;
+  border-bottom: 2px solid var(--orange-light);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sc-logo { display: flex; align-items: center; gap: 10px; }
+.sc-logo-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.sc-hearts {
+  display: flex; gap: 2px;
+}
+.heart-o { color: #fff; font-size: 13px; }
+.heart-l { color: var(--lavender-light); font-size: 13px; }
+.sc-brand-name { font-size: 15px; font-weight: 600; color: var(--orange); letter-spacing: -0.2px; }
+.sc-brand-sub { font-size: 10px; color: var(--lavender); font-weight: 500; letter-spacing: 0.5px; }
+.sc-user {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text-muted);
+}
+.sc-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--lavender);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+}
+
+.sc-tabs {
+  display: flex;
+  border-bottom: 1.5px solid var(--orange-light);
+  padding: 0 24px;
+  background: #fff;
+  overflow-x: auto;
+  gap: 2px;
+}
+.sc-tab {
+  padding: 11px 14px;
+  font-size: 12px; font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 5px;
+  transition: color 0.15s;
+  font-family: 'Poppins', sans-serif;
+}
+.sc-tab:hover { color: var(--orange); }
+.sc-tab.active {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+  font-weight: 600;
+}
+
+.sc-content { padding: 22px 24px; background: var(--cream); min-height: 400px; }
+
+.sc-banner {
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--orange);
+  position: relative; overflow: hidden;
+}
+.sc-banner-bg {
+  position: absolute; right: -20px; top: -20px;
+  width: 120px; height: 120px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.sc-banner-bg2 {
+  position: absolute; right: 40px; bottom: -30px;
+  width: 80px; height: 80px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.sc-banner h2 { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.sc-banner p { font-size: 12px; color: rgba(255,255,255,0.85); }
+.sc-banner-stat { text-align: center; background: rgba(255,255,255,0.18); border-radius: 10px; padding: 10px 16px; }
+.sc-banner-stat .num { font-size: 24px; font-weight: 700; color: #fff; }
+.sc-banner-stat .lbl { font-size: 10px; color: rgba(255,255,255,0.8); }
+
+.sc-section-label {
+  font-size: 10px; font-weight: 600; color: var(--orange);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sc-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--orange-light);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.sc-card:hover { border-color: var(--orange); transform: translateY(-1px); }
+
+.sc-card-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 10px;
+}
+.sc-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.sc-card-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4; }
+.sc-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.sc-lessons { font-size: 10px; color: var(--text-muted); }
+.sc-bar-wrap { height: 4px; border-radius: 3px; background: var(--orange-light); margin-top: 8px; }
+.sc-bar { height: 4px; border-radius: 3px; }
+
+.pill {
+  font-size: 9px; font-weight: 600; padding: 3px 8px;
+  border-radius: 20px; text-transform: uppercase; letter-spacing: 0.4px;
+}
+.pill-new { background: var(--lavender-pale); color: var(--lavender); border: 1px solid var(--lavender-light); }
+.pill-prog { background: var(--orange-pale); color: var(--orange); border: 1px solid var(--orange-light); }
+.pill-done { background: #EAF3DE; color: #3B6D11; border: 1px solid #C0DD97; }
+
+.sc-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sc-panel {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--orange-light);
+  padding: 16px;
+}
+.sc-panel h3 { font-size: 11px; font-weight: 600; color: var(--orange); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.sc-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--cream); font-size: 11px; }
+.sc-row:last-child { border-bottom: none; }
+.sc-row-name { color: var(--text-muted); }
+.sc-row-val { font-weight: 600; color: var(--text); }
+
+.sc-act { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid var(--cream); }
+.sc-act:last-child { border-bottom: none; }
+.sc-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 3px; flex-shrink: 0; }
+.sc-act-text { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+.sc-act-time { font-size: 10px; color: #baa090; margin-top: 1px; }
+
+.hidden { display: none; }
+
+.sc-inner-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.sc-inner-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 18px; }
+
+.sc-cta {
+  margin-top: 12px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+.sc-cta:hover { background: #d95e30; }
+</style>
+
+<h2 class="sr-only">Carocas University — plataforma de entrenamiento corporativo Sweet Carocas con módulos de Franquicias, Ventas, Producción, Logística y Entrenamiento.</h2>
+
+<div class="sc-header">
+  <div class="sc-logo">
+    <div class="sc-logo-icon">
+      <div class="sc-hearts">
+        <span class="heart-o">♥</span>
+        <span class="heart-l">♥</span>
+      </div>
+    </div>
+    <div>
+      <div class="sc-brand-name">Carocas University</div>
+      <div class="sc-brand-sub">Happiness in Learning ✦</div>
+    </div>
+  </div>
+  <div class="sc-user">
+    <span>María García</span>
+    <div class="sc-avatar">MG</div>
+  </div>
+</div>
+
+<div class="sc-tabs">
+  <div class="sc-tab active" onclick="switchTab('home',this)"><i class="ti ti-home" aria-hidden="true"></i> Inicio</div>
+  <div class="sc-tab" onclick="switchTab('franquicias',this)"><i class="ti ti-building-store" aria-hidden="true"></i> Franquicias</div>
+  <div class="sc-tab" onclick="switchTab('ventas',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Ventas</div>
+  <div class="sc-tab" onclick="switchTab('produccion',this)"><i class="ti ti-tools" aria-hidden="true"></i> Producción</div>
+  <div class="sc-tab" onclick="switchTab('logistica',this)"><i class="ti ti-truck" aria-hidden="true"></i> Logística</div>
+  <div class="sc-tab" onclick="switchTab('entrenamiento',this)"><i class="ti ti-certificate" aria-hidden="true"></i> Entrenamiento</div>
+</div>
+
+<div class="sc-content">
+
+  <div id="tab-home">
+    <div class="sc-banner">
+      <div class="sc-banner-bg"></div><div class="sc-banner-bg2"></div>
+      <div style="position:relative;">
+        <h2>¡Bienvenida, María! ♥</h2>
+        <p>Tienes 3 módulos en progreso y 2 certificaciones por completar.</p>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;">Sweet Carocas</span>
+          <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;">Happiness in a Bite ✦</span>
+        </div>
+      </div>
+      <div class="sc-banner-stat" style="position:relative;">
+        <div class="num">68%</div>
+        <div class="lbl">completado<br>este mes</div>
+      </div>
+    </div>
+
+    <div class="sc-section-label">Módulos principales</div>
+    <div class="sc-grid">
+      <div class="sc-card">
+        <div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-building-store" style="color:#EF6E40;" aria-hidden="true"></i></div>
+        <div class="sc-card-title">Franquicias</div>
+        <div class="sc-card-desc">Apertura, estándares y operación de puntos de venta.</div>
+        <div class="sc-card-footer"><span class="pill pill-prog">En progreso</span><span class="sc-lessons">12 lecciones</span></div>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:45%;background:#EF6E40;"></div></div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-chart-bar" style="color:#BA9AC6;" aria-hidden="true"></i></div>
+        <div class="sc-card-title">Ventas</div>
+        <div class="sc-card-desc">Técnicas de venta, metas y atención al cliente.</div>
+        <div class="sc-card-footer"><span class="pill pill-new">Nuevo</span><span class="sc-lessons">8 lecciones</span></div>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:5%;background:#BA9AC6;"></div></div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-tools" style="color:#EF6E40;" aria-hidden="true"></i></div>
+        <div class="sc-card-title">Producción</div>
+        <div class="sc-card-desc">Procesos, recetas, BPM y control de calidad.</div>
+        <div class="sc-card-footer"><span class="pill pill-done">Completado</span><span class="sc-lessons">15 lecciones</span></div>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:100%;background:#EF6E40;"></div></div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-truck" style="color:#BA9AC6;" aria-hidden="true"></i></div>
+        <div class="sc-card-title">Logística</div>
+        <div class="sc-card-desc">Cadena de frío, distribución y trazabilidad.</div>
+        <div class="sc-card-footer"><span class="pill pill-prog">En progreso</span><span class="sc-lessons">10 lecciones</span></div>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:70%;background:#BA9AC6;"></div></div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-certificate" style="color:#EF6E40;" aria-hidden="true"></i></div>
+        <div class="sc-card-title">Entrenamiento</div>
+        <div class="sc-card-desc">Onboarding, evaluaciones y certificaciones internas.</div>
+        <div class="sc-card-footer"><span class="pill pill-new">Nuevo</span><span class="sc-lessons">6 lecciones</span></div>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:20%;background:#EF6E40;"></div></div>
+      </div>
+    </div>
+
+    <div class="sc-bottom">
+      <div class="sc-panel">
+        <h3><i class="ti ti-trophy" aria-hidden="true"></i> Mi progreso</h3>
+        <div class="sc-row"><span class="sc-row-name">Lecciones completadas</span><span class="sc-row-val">34 / 51</span></div>
+        <div class="sc-row"><span class="sc-row-name">Certificaciones</span><span class="sc-row-val">2 activas</span></div>
+        <div class="sc-row"><span class="sc-row-name">Racha de días</span><span class="sc-row-val">♥ 7 días</span></div>
+        <div class="sc-row"><span class="sc-row-name">Tiempo de estudio</span><span class="sc-row-val">14h este mes</span></div>
+      </div>
+      <div class="sc-panel">
+        <h3><i class="ti ti-bell" aria-hidden="true"></i> Actividad reciente</h3>
+        <div class="sc-act"><div class="sc-dot" style="background:#EF6E40;"></div><div><div class="sc-act-text">Completaste "Cadena de frío" en Logística</div><div class="sc-act-time">Hace 2 horas</div></div></div>
+        <div class="sc-act"><div class="sc-dot" style="background:#BA9AC6;"></div><div><div class="sc-act-text">Iniciaste el módulo de Ventas</div><div class="sc-act-time">Ayer</div></div></div>
+        <div class="sc-act"><div class="sc-dot" style="background:#EF6E40;"></div><div><div class="sc-act-text">Certificación de Producción completada ✦</div><div class="sc-act-time">Hace 3 días</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-franquicias" class="hidden">
+    <div class="sc-inner-title">Franquicias</div>
+    <div class="sc-inner-sub">Todo lo que necesitas para operar y abrir un punto Sweet Carocas.</div>
+    <div class="sc-grid">
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-file-text" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Manual del franquiciado</div><div class="sc-card-desc">Estándares, contrato y derechos del franquiciado.</div><span class="pill pill-new">Nuevo</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-map-pin" style="color:#BA9AC6;" aria-hidden="true"></i></div><div class="sc-card-title">Apertura de local</div><div class="sc-card-desc">Checklist de apertura paso a paso.</div><span class="pill pill-prog">En progreso</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-users" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Gestión de equipo</div><div class="sc-card-desc">Reclutamiento y liderazgo en franquicia.</div><span class="pill pill-new">Nuevo</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-report" style="color:#BA9AC6;" aria-hidden="true"></i></div><div class="sc-card-title">Reportes y KPIs</div><div class="sc-card-desc">Indicadores clave de desempeño del punto.</div><span class="pill pill-done">Completado</span></div>
+    </div>
+    <button class="sc-cta" onclick="sendPrompt('¿Qué contenidos debería incluir el módulo de Franquicias en Carocas University para Sweet Carocas?')">Ver contenidos sugeridos ↗</button>
+  </div>
+
+  <div id="tab-ventas" class="hidden">
+    <div class="sc-inner-title">Ventas</div>
+    <div class="sc-inner-sub">Técnicas, herramientas y estrategias para el equipo comercial de Sweet Carocas.</div>
+    <div class="sc-grid">
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-target" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Metas y cuotas</div><div class="sc-card-desc">Cómo leer y cumplir objetivos de venta.</div><span class="pill pill-new">Nuevo</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-message-circle" style="color:#BA9AC6;" aria-hidden="true"></i></div><div class="sc-card-title">Atención al cliente</div><div class="sc-card-desc">Protocolos de servicio y manejo de quejas.</div><span class="pill pill-prog">En progreso</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-device-mobile" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Canales digitales</div><div class="sc-card-desc">Ventas online, apps y delivery.</div><span class="pill pill-new">Nuevo</span></div>
+    </div>
+    <button class="sc-cta" onclick="sendPrompt('¿Qué metodologías de ventas funcionan mejor para una empresa de postres artesanales como Sweet Carocas?')">Ver metodologías recomendadas ↗</button>
+  </div>
+
+  <div id="tab-produccion" class="hidden">
+    <div class="sc-inner-title">Producción</div>
+    <div class="sc-inner-sub">Procesos, recetas y estándares de calidad de Sweet Carocas.</div>
+    <div class="sc-grid">
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-clipboard-list" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Recetas y fichas técnicas</div><div class="sc-card-desc">Estandarización de productos artesanales.</div><span class="pill pill-done">Completado</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-shield-check" style="color:#BA9AC6;" aria-hidden="true"></i></div><div class="sc-card-title">BPM e inocuidad</div><div class="sc-card-desc">Buenas prácticas de manufactura alimentaria.</div><span class="pill pill-done">Completado</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-refresh" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Control de calidad</div><div class="sc-card-desc">Protocolos y puntos críticos de control.</div><span class="pill pill-prog">En progreso</span></div>
+    </div>
+    <button class="sc-cta" onclick="sendPrompt('¿Cuáles son los módulos más críticos de producción para una empresa de postres artesanales que escala en franquicias?')">Ver contenidos sugeridos ↗</button>
+  </div>
+
+  <div id="tab-logistica" class="hidden">
+    <div class="sc-inner-title">Logística</div>
+    <div class="sc-inner-sub">Distribución, cadena de frío y trazabilidad del producto Sweet Carocas.</div>
+    <div class="sc-grid">
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-temperature" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Cadena de frío</div><div class="sc-card-desc">Control de temperatura en toda la cadena de distribución.</div><span class="pill pill-done">Completado</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-route" style="color:#BA9AC6;" aria-hidden="true"></i></div><div class="sc-card-title">Rutas de distribución</div><div class="sc-card-desc">Planificación y optimización de rutas.</div><span class="pill pill-prog">En progreso</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-scan" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Trazabilidad</div><div class="sc-card-desc">Seguimiento del producto del origen al punto de venta.</div><span class="pill pill-new">Nuevo</span></div>
+    </div>
+    <button class="sc-cta" onclick="sendPrompt('¿Qué temas de logística son críticos para postres artesanales congelados con red de franquicias?')">Ver temas críticos ↗</button>
+  </div>
+
+  <div id="tab-entrenamiento" class="hidden">
+    <div class="sc-inner-title">Entrenamiento</div>
+    <div class="sc-inner-sub">Onboarding, evaluaciones y certificaciones del equipo Sweet Carocas.</div>
+    <div class="sc-grid">
+      <div class="sc-card"><div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-user-plus" style="color:#BA9AC6;" aria-hidden="true"></i></div><div class="sc-card-title">Onboarding</div><div class="sc-card-desc">Inducción para nuevos colaboradores de Carocas.</div><span class="pill pill-prog">En progreso</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#FDF0EB;"><i class="ti ti-file-check" style="color:#EF6E40;" aria-hidden="true"></i></div><div class="sc-card-title">Evaluaciones</div><div class="sc-card-desc">Tests por módulo con retroalimentación inmediata.</div><span class="pill pill-new">Nuevo</span></div>
+      <div class="sc-card"><div class="sc-card-icon" style="background:#F5F0F8;"><i class="ti ti-award" style="color:#BA9AC6;" aria-hidden="true"></i></div><div class="sc-card-title">Certificaciones</div><div class="sc-card-desc">Diplomas internos Carocas University por área completada.</div><span class="pill pill-new">Nuevo</span></div>
+    </div>
+    <button class="sc-cta" onclick="sendPrompt('¿Cómo diseño un programa de certificaciones internas atractivo para el equipo de Sweet Carocas?')">Diseñar programa de certificaciones ↗</button>
+  </div>
+
+</div>
+
+<script>
+function switchTab(name, el) {
+  document.querySelectorAll('.sc-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('[id^="tab-"]').forEach(t => t.classList.add('hidden'));
+  document.getElementById('tab-' + name).classList.remove('hidden');
+}
+</script>
